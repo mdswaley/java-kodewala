@@ -11,7 +11,6 @@ public class RemoveEle {
         // Removes element based on value
 //              public boolean remove(Object o);
 
-
 //         Case 1: ArrayList of Integer
         ArrayList<Integer> list = new ArrayList<>();
 

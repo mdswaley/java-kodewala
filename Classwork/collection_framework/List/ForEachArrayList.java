@@ -16,8 +16,6 @@ public class ForEachArrayList {
             }
         }
 
-
-
         System.out.println(list);
     }
 }
