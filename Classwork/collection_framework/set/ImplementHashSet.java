@@ -1,0 +1,34 @@
+package collection_framework.set;
+
+import java.util.HashSet;
+
+public class ImplementHashSet {
+//    how the capacity increase ?
+//    we already have formula to find index like till java 7. then why they introduce spreadHash formula ?
+    public static void main(String[] args) {
+
+        String element = "Chennai";
+        int hash = element.hashCode();
+        System.out.println(hash);
+
+//        till java 7 use this formula
+//        bitwise AND operator = hash & (N-1) --> -1887669656 & 15 --> 0 to 15 (res) --> 4th index
+
+//        after java 7
+        int spreadHash = hash ^ (hash >>> 16);
+        int index = spreadHash & 15;
+        System.out.println(index);
+
+//        Default capacity is 16 (0 to 15)
+        HashSet<String> set = new HashSet<>();
+
+        set.add("BLR");
+        set.add("DL");
+        set.add("CH");
+        set.add("BLR");
+        set.add("AHM");
+        set.add(null); // always go in 0th index
+
+        System.out.println(set);
+    }
+}
