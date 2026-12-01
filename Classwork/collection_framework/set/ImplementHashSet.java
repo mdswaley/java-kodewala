@@ -3,8 +3,8 @@ package collection_framework.set;
 import java.util.HashSet;
 
 public class ImplementHashSet {
-//    how the capacity increase ?
-//    we already have formula to find index like till java 7. then why they introduce spreadHash formula ?
+//    how the capacity increase ? --> double the capacity
+//    we already have formula to find index like till java 7. then why they introduce spreadHash formula ? --> reduce hash collisions
     public static void main(String[] args) {
 
         String element = "Chennai";
