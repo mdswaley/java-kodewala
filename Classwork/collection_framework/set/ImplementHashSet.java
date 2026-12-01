@@ -11,10 +11,10 @@ public class ImplementHashSet {
         int hash = element.hashCode();
         System.out.println(hash);
 
-//        till java 7 use this formula
+//        till java 7 use this formula (in this case there is a chance of hash collision
 //        bitwise AND operator = hash & (N-1) --> -1887669656 & 15 --> 0 to 15 (res) --> 4th index
 
-//        after java 7
+//       so to avoid collision after java 7
         int spreadHash = hash ^ (hash >>> 16);
         int index = spreadHash & 15;
         System.out.println(index);
