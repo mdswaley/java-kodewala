@@ -2,6 +2,10 @@ package collection_framework.set;
 
 import java.util.HashSet;
 
+// unorder set
+// only unique elements
+// use hashing to store elements
+// REMEMBER :- internally set uses HashMap
 public class ImplementHashSet {
 //    how the capacity increase ? --> double the capacity
 //    we already have formula to find index like till java 7. then why they introduce spreadHash formula ? --> reduce hash collisions
