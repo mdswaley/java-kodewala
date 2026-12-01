@@ -24,6 +24,9 @@ public class DifferentObjSameHashCode {
 //
 //Since all three objects are different objects, they are not equal.
 
+// Note :-
+// if you override equals() then there will be only object created.
+
 class Employee{
     int id;
 
