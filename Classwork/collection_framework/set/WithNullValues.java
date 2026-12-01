@@ -1,0 +1,30 @@
+package collection_framework.set;
+
+import java.util.HashSet;
+
+public class WithNullValues {
+    public static void main(String[] args) {
+        HashSet<String> set = new HashSet<>();
+
+        set.add(null);
+        set.add(null);
+        set.add("Java");
+        set.add("Spring");
+        set.add(null);
+
+        System.out.println(set.size()); // 3
+        System.out.println(set);
+    }
+}
+// Questions:
+// 1. How many null values will be stored? --> 1
+
+// 2. Why does HashSet allow null?
+//      A -> HashSet allows one null element because its internal implementation uses a HashMap, which allows one null key.
+//      Internally, HashSet stores elements as keys in a HashMap.
+//   Why only one null?
+//      Because HashSet doesn't allow duplicate elements. Since null is also treated as a key,
+//      adding it again doesn't create another entry.
+
+// 3. Does null always occupy bucket index 0?
+//    A -> Yes, in standard Java HashMap implementation (want to check --> HashMap class find hash() check the condition)
