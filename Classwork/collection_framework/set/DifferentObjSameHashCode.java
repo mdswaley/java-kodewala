@@ -10,7 +10,8 @@ public class DifferentObjSameHashCode {
         set.add(new Employee(102));
         set.add(new Employee(103));
 
-        System.out.println(set.size());
+        System.out.println(set.size()); // without override equals() --> o/p 3
+//                                        with override equals()  --> o/p 1
     }
 }
 
@@ -27,7 +28,7 @@ public class DifferentObjSameHashCode {
 // Note :-
 // if you override equals() then there will be only object created.
 
-class Employee{
+class Employee {
     int id;
 
     Employee(int id){
@@ -37,5 +38,10 @@ class Employee{
     @Override
     public int hashCode(){
         return 100;
+    }
+
+    @Override
+    public boolean equals(Object a){
+        return true;
     }
 }
