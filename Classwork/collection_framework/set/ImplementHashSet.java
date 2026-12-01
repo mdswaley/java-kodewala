@@ -19,7 +19,7 @@ public class ImplementHashSet {
         int index = spreadHash & 15;
         System.out.println(index);
 
-//        Default capacity is 16 (0 to 15)
+//        Default capacity is 16 (0 to 15). Here the capacity will double after adding 17th element like 32 new capacity
         HashSet<String> set = new HashSet<>();
 
         set.add("BLR");
