@@ -2,14 +2,14 @@ package collection_framework.set;
 
 public class RelationBWEqualsAndHashCode {
     public static void main(String[] args) {
-//        1. if 2 objects content same then hashCode mush be same
+//        1. if 2 objects are meaningfully same/equals then hashCode mush be same.
         String s1 = "Hello";
         String s2 = "Hello";
 
         System.out.println(s1.equals(s2));
         System.out.println(s1.hashCode()+ " , "+s2.hashCode());
 
-//        2. if 2 different objects hashCode are same then objects may or may not be equal.
+//        2. if 2 objects has same hashCode then those objects may or may not be equal.
         String s3 = "Aa";
         String s4 = "BB";
 
