@@ -28,3 +28,14 @@ public class WithNullValues {
 
 // 3. Does null always occupy bucket index 0?
 //    A -> Yes, in standard Java HashMap implementation (want to check --> HashMap class find hash() check the condition)
+
+// //        2. if 2 objects has same hashCode(JVM return same hashCode) then those objects may or may not be equal.
+//        String s3 = "Aa";
+//        String s4 = "BB";
+//
+//        System.out.println(s3.equals(s4));
+//        System.out.println(s3.hashCode()+ " , "+s4.hashCode());
+// if you not maintain this contract. Then hashing based collection may not work as expected.
+// --> uniqueness
+// --> time complexity
+// those may not function as exact we want.
