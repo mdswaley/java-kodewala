@@ -40,8 +40,8 @@ class Employee {
         return 100;
     }
 
-    @Override
-    public boolean equals(Object a){
-        return true;
-    }
+//    @Override
+//    public boolean equals(Object a){
+//        return true;
+//    }
 }
