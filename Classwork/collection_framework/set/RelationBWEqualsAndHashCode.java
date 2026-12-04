@@ -18,3 +18,8 @@ public class RelationBWEqualsAndHashCode {
         System.out.println(s3.hashCode()+ " , "+s4.hashCode());
     }
 }
+
+// if you not maintain this contract. Then hashing based collection may not work as expected.
+// --> uniqueness
+// --> time complexity
+// those may not function as exact we want.
