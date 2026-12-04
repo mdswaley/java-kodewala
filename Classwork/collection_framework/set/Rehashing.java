@@ -27,7 +27,8 @@ public class Rehashing {
         cities.add("Jaipur");
         cities.add("Lucknow");
         cities.add("Ahmedabad");
-        cities.add("Indore");
+        cities.add("Indore"); // 12th element will not change the capacity.
+        // After adding 13th element will change also rehashing the elements.
         System.out.println(cities);
         cities.add("Kochi");
 
