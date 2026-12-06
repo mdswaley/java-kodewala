@@ -14,6 +14,8 @@ import java.util.HashSet;
 //     - If hash collision occurred more than 8 time in a particular index.
 //     - Then search operation TC will increase O(1) --> O(n)
 
+// Why they add Treeify feature :- To improve the read operation or search operation
+
 // NOTE :- After converting LinkedList to TreeNode the TC for search operation will be O(log n).
 public class TreeifyInJava8 {
     public static void main(String[] args) {
