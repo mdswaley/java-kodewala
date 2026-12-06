@@ -55,4 +55,9 @@ class Customer{
     public int hashCode(){
         return 100;
     }
+
+    @Override
+    public String toString(){
+        return name;
+    }
 }
