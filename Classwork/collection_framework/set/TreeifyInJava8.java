@@ -17,6 +17,12 @@ import java.util.HashSet;
 // Why they add Treeify feature :- To improve the read operation or search operation
 
 // NOTE :- After converting LinkedList to TreeNode the TC for search operation will be O(log n).
+
+// Suppose :-
+//     - when you have requirement to remove some data from set and few of the data are removed from hash Collision indexed
+//     - Then in this case again TreeNode got converted back to LinkedList
+//     - which is known as Untreeification (TreeNode ---> LinkedList)
+//     - Treeification (LinkedList --> TreeNode)
 public class TreeifyInJava8 {
     public static void main(String[] args) {
         Customer c1 = new Customer("cus1");
