@@ -15,6 +15,7 @@ public class LinkedHashSet1 {
         set.add("CH");
         set.add("BLR");
         set.add("CH");
+        set.add(null); // we can add null
 
         System.out.println(set);
     }
