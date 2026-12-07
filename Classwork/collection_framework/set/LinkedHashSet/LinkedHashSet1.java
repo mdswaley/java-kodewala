@@ -19,3 +19,14 @@ public class LinkedHashSet1 {
         System.out.println(set);
     }
 }
+
+// LinkedHashSet1 :- its functionality is similar to the HashSet (like Hashing, Re-Hashing, capacity,
+// loadFactor/Threshold, equals/hashCode, Treeify, UnTreeify)
+
+// Difference is ->
+//  1. Maintain insertion order. HashSet doesn't
+//  2. Internally uses LinkedHashMap.
+//  3. Maintains a doubly linked list. while storing the elements
+
+// Important: Both (HashSet and LinkedHashSet) have O(1) average time complexity for insertion, deletion and searching.
+// However, LinkedHashSet requires extra memory for maintaining insertion order.
