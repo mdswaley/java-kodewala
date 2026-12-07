@@ -7,7 +7,7 @@ import java.util.TreeSet;
 // One additional detail: A TreeSet using a custom Comparator can support null
 // if that comparator explicitly handles null values.
 
-public class TreeWithNullSolve {
+public class TreeSetWithNullSolve {
     public static void main(String[] args) {
 //        when you want to add null first
         Set<Integer> set1 = new TreeSet<>(
