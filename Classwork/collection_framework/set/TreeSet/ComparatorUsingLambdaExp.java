@@ -3,7 +3,7 @@ package collection_framework.set.TreeSet;
 import java.util.Set;
 import java.util.TreeSet;
 
-public class ComparableAndComparator {
+public class ComparatorUsingLambdaExp {
     public static void main(String[] args) {
         Set<Integer> set = new TreeSet<>((a, b) -> 0);
 
