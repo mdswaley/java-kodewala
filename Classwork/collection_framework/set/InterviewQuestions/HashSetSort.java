@@ -5,8 +5,9 @@ import java.util.*;
 public class HashSetSort {
 //    Q) if we want to store element in HashSet with maintaining uniqueness and sorting
 //    A -> Use HashSet to store the element and override equals and hasCode for uniqueness
-//      -> Use ArrayList for sorting (Collections.sort(need list type and return Comparable).
+//      1 -> Use ArrayList for sorting (Collections.sort(need list type and return Comparable).
 //              Employee class must implement Comparable interface
+//      2 -> Use TreeSet for sorting (Already maintain ordered)
     public static void main(String[] args) {
         Employee e1 = new Employee("Raaj");
         Employee e2 = new Employee("Parth");
@@ -22,11 +23,9 @@ public class HashSetSort {
         set.add(e4);
         set.add(e5);
 
-        List<Employee> list = new ArrayList<>(set);
+        Set<Employee> treeSet = new TreeSet<>(set);
 
-        Collections.sort(list);
-
-        System.out.println(list);
+        System.out.println(treeSet);
     }
 }
 
