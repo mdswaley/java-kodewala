@@ -13,6 +13,6 @@ public class FloorAndCeiling {
 
 //       Note :- descendingSet() are TreeSet class extra methods. so if you use Set interface reference it will not work.
         System.out.println(set.descendingSet()); // sort the set in descending order
-        System.out.println(set);
+        System.out.println(set); // Note:- it doesn't reverse the original set. so actual set remains same
     }
 }
