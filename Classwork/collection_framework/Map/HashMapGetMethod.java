@@ -16,6 +16,7 @@ public class HashMapGetMethod {
         System.out.println(map.get("Raaj")); // op:- 31
     }
 }
+
 // Q) how get() work internally
 
 // 1. find the hashCode for key provided in get(). i.e :- map.get("Raaj");
