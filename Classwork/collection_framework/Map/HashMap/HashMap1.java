@@ -1,4 +1,4 @@
-package collection_framework.Map;
+package collection_framework.Map.HashMap;
 
 import java.util.*;
 
