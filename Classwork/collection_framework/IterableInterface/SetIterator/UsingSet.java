@@ -13,7 +13,8 @@ public class UsingSet {
         products.add("Shirt");
         products.add("Inner");
 
-        Iterator<String> itr = products.iterator();
+        Iterator<String> itr = products.iterator(); // Iterator is not working on a separate copy of the Set.
+        // It is traversing the original Set.
 
         while (itr.hasNext()){
             String getting = itr.next();
