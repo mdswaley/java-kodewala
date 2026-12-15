@@ -1,4 +1,4 @@
-package collection_framework.IterableInterface;
+package collection_framework.IterableInterface.SetIterator;
 
 import java.util.HashSet;
 import java.util.Iterator;
