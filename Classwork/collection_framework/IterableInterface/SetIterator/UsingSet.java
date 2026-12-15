@@ -22,3 +22,4 @@ public class UsingSet {
 
     }
 }
+// hasNext() checks availability, while next() retrieves the next element.
