@@ -26,7 +26,7 @@ public class UsingSet3 {
 
 //           IMP :- Here we remove last element from the set.
 //                  Make it "Spring". will get ConcurrentModificationException. Bcz sill elements are left.
-            if (value.equals("Spring")) { // 1) false (for Java); 2) false (for Spring); 3) true (for Python)
+            if (value.equals("Python")) { // 1) false (for Java); 2) false (for Spring); 3) true (for Python)
                 set.remove(value); // 4) remove from the set
             }
         }
