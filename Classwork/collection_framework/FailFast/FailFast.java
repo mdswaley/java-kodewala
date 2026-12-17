@@ -1,4 +1,4 @@
-package collection_framework.IterableInterface.SetIterator;
+package collection_framework.FailFast;
 
 import java.util.ArrayList;
 import java.util.Iterator;

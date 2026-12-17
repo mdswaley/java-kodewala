@@ -12,21 +12,24 @@ public class CopyOnWriteArrayListEx {
         arr.add("Peter");
         arr.add("Tony");
 
-        Iterator<String> itr = arr.iterator();
+//        Iterator takes a snapshot of array (arr).
+        Iterator<String> itr = arr.iterator(); // iterator captures the reference to the original array (arr.iterator())
 
-        while (itr.hasNext()) {
-            String ele = itr.next();
+        while (itr.hasNext()) { // reading from snapshot of arr (original)
+            String ele = itr.next(); // return "Dooms"; return Thor; return Peter
 
-            arr.remove("Peter");
+            arr.remove("Peter"); // arr = ["Dooms", "Thor", "Tony"]; updated array
 
-            System.out.println(ele);
+            System.out.println(ele); // print Dooms; print Thor; print Peter; print Tony (here,
+            // terator is reading from the original snapshot, so it print "Peter" even we remove from arr.
+            // it is bcz Iterator not work in updated array
         }
 
         System.out.println(arr);
     }
 }
 
-// fail-safe :- Iterator is an iterator that allows you to modify a collection
+// fail-safe :- Iterator that allows you to modify a collection
 //              (add, remove, or update elements) while iterating over it without throwing a
 //              ConcurrentModificationException.
 
