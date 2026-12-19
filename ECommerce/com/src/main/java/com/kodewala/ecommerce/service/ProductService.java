@@ -68,7 +68,34 @@ public class ProductService implements ProductRepository {
     }
 
     @Override
-    public String updateProductPrice(String prodId, Double updatedPrice) {
+    public List<Product> getProductsByBrand(String brand) {
+        List<Product> temp = new ArrayList<>();
+
+        for (Product p:products){
+            if (p.getBrand().equals(brand)){
+                temp.add(p);
+            }
+        }
+
+        return temp;
+    }
+
+    @Override
+    public List<Product> getProductsByRange(double minPrice, double maxPrice) {
+        List<Product> temp = new ArrayList<>();
+
+        for (Product p:products){
+            if (p.getPrice() >= minPrice && p.getPrice() <= maxPrice){
+                temp.add(p);
+            }
+        }
+
+        return temp;
+    }
+
+
+    @Override
+    public String updateProductPrice(String prodId, double updatedPrice) {
 
         boolean isAvailable = false;
 
@@ -87,7 +114,7 @@ public class ProductService implements ProductRepository {
     }
 
     @Override
-    public String updateProductQuantity(String prodId, Integer updatedQuantity) {
+    public String updateProductQuantity(String prodId, int updatedQuantity) {
 
         boolean isAvailable = false;
 
