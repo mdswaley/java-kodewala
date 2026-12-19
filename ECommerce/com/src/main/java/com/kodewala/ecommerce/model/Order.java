@@ -8,7 +8,7 @@ import java.util.List;
 public class Order {
     private String orderId;
     private String customerId;
-    private List<CartItems> cartItemsList;
+    private List<CartItem> cartItemsList;
     private double totalAmount;
     private OrderStatus orderStatus;
     private LocalDate localDate;

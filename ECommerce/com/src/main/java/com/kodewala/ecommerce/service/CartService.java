@@ -1,0 +1,150 @@
+package com.kodewala.ecommerce.service;
+
+import com.kodewala.ecommerce.globalException.InsufficientStockException;
+import com.kodewala.ecommerce.globalException.InvalidQuantityException;
+import com.kodewala.ecommerce.model.CartItem;
+import com.kodewala.ecommerce.model.Customer;
+import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.repository.CartRepository;
+
+import java.util.*;
+
+public class CartService implements CartRepository {
+
+    private Map<String, List<CartItem>> customerCarts = new HashMap<>();
+    private ProductService productService;
+    private CustomerService customerService;
+
+    @Override
+    public String addProductToCart(String cusId, String prodId, int quantity) {
+        if (quantity <= 0) {
+            throw new InvalidQuantityException("Quantity must be greater than zero");
+        }
+
+        Customer cus = customerService.getCustomerById(cusId);
+
+        Product prod = productService.getProductById(prodId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null){
+            cart = new ArrayList<>();
+            customerCarts.put(cusId, cart);
+        }
+
+        CartItem existItem = null;
+
+//        check whether product already exists in cart
+        for (CartItem item:cart){
+            if (item.getProductId().equals(prodId)){
+                existItem = item;
+                break;
+            }
+        }
+
+        int requestQuantity = quantity;
+
+//        storing requested quantity of product
+        if (existItem != null){
+            requestQuantity += existItem.getQuantity();
+        }
+
+//        if requested quantity is more than existing quantity throw exception
+        if (requestQuantity > prod.getQuantity()){
+            throw new InsufficientStockException("Available stock : "+prod.getQuantity());
+        }
+
+//        item already exist
+//        if requested quantity is less than existing quantity. Set new quantity = req quantity + initial quantity
+        if (existItem != null){
+            existItem.setQuantity(requestQuantity);
+        }  // if new item going to add
+        else {
+            CartItem cartItem = new CartItem(
+                    prod.getProductId(),
+                    prod.getProductName(),
+                    prod.getPrice(),
+                    quantity
+            );
+
+            cart.add(cartItem);
+        }
+
+        return "Product added to cart successfully";
+    }
+
+    @Override
+    public String removeProductFromCart(String cusId, String prodId) {
+        customerService.getCustomerById(cusId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null || cart.isEmpty()){
+            throw new RuntimeException("Shopping cart is empty");
+        }
+
+        Iterator<CartItem> itr = cart.iterator();
+
+        while (itr.hasNext()){
+            CartItem cartItem = itr.next();
+
+            if (cartItem.getProductId().equals(prodId)){
+                itr.remove();
+                return "Product removed from cart successfully";
+            }
+        }
+
+        throw new RuntimeException("Product not found in cart");
+    }
+
+    @Override
+    public String increaseProductQuantity(String cusId, String prodId) {
+
+        customerService.getCustomerById(cusId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null){
+            throw new RuntimeException("Shopping cart is empty");
+        }
+
+        for (CartItem item:cart){
+
+            if (item.getProductId().equals(prodId)) {
+                Product prod = productService.getProductById(prodId);
+
+                int newQuantity = prod.getQuantity() + 1;
+
+                if (newQuantity > prod.getQuantity()){
+                    throw new InsufficientStockException("Insufficient stock");
+                }
+
+                item.setQuantity(newQuantity);
+
+                return "Quantity increased successfully";
+            }
+        }
+
+        throw new RuntimeException("Product not found in cart");
+    }
+
+    @Override
+    public String decreaseProductQuantity(String cusId, String prodId) {
+        return "";
+    }
+
+    @Override
+    public List<CartItem> getAllCartItems() {
+        return List.of();
+    }
+
+    @Override
+    public double calculateTotalCartItem(String cusId) {
+        return 0;
+    }
+
+    @Override
+    public String deleteCart(String cusId) {
+        return "";
+    }
+}
