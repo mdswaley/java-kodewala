@@ -1,0 +1,126 @@
+package com.kodewala.ecommerce.service;
+
+import com.kodewala.ecommerce.globalException.ProductNotFoundException;
+import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.repository.ProductRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProductService implements ProductRepository {
+
+    List<Product> products;
+
+    @Override
+    public String addProduct(Product product) {
+
+        for (Product product1:products){
+            if (product1.getProductId().equals(product.getProductId())){
+                throw new RuntimeException("Product with id : "+product.getProductId()+" already present");
+            }
+        }
+
+        products.add(product);
+        return "product added successfully";
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+        return products;
+    }
+
+    @Override
+    public Product getProductById(String prodId) {
+
+        for (Product product1:products){
+            if (product1.getProductId().equals(prodId)){
+                return product1;
+            }
+        }
+
+        throw new ProductNotFoundException("Product with ID : "+prodId+" not present");
+    }
+
+    @Override
+    public List<Product> getProductsByName(String prodName) {
+        List<Product> temp = new ArrayList<>();
+
+        for (Product product1:products){
+            if (product1.getProductName().equals(prodName)){
+                temp.add(product1);
+            }
+        }
+
+        return temp;
+    }
+
+    @Override
+    public List<Product> getProductsByCategory(String prodCategory) {
+        List<Product> temp = new ArrayList<>();
+
+        for (Product product1:products){
+            if (product1.getCategory().equals(prodCategory)){
+                temp.add(product1);
+            }
+        }
+
+        return temp;
+    }
+
+    @Override
+    public String updateProductPrice(String prodId, Double updatedPrice) {
+
+        boolean isAvailable = false;
+
+        for (Product product1:products){
+            if (product1.getProductId().equals(prodId)){
+                isAvailable = true;
+                product1.setPrice(updatedPrice);
+            }
+        }
+
+        if (isAvailable){
+            return "Product price has been updated";
+        }
+
+        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+    }
+
+    @Override
+    public String updateProductQuantity(String prodId, Integer updatedQuantity) {
+
+        boolean isAvailable = false;
+
+        for (Product product1:products){
+            if (product1.getProductId().equals(prodId)){
+                isAvailable = true;
+                product1.setQuantity(updatedQuantity);
+            }
+        }
+
+        if (isAvailable){
+            return "Product quantity has been updated";
+        }
+
+        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+    }
+
+    @Override
+    public String deleteProduct(String prodId) {
+
+        boolean isAvailable = false;
+
+        for (Product product1:products){
+            if (product1.getProductId().equals(prodId)){
+                isAvailable = true;
+                products.remove(product1);
+            }
+        }
+
+        if (isAvailable){
+            return "Product with ID : "+prodId+" has been deleted";
+        }
+
+        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+    }
+}
