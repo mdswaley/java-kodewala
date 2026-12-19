@@ -3,55 +3,40 @@ package com.kodewala.ecommerce.model;
 public class CartItems {
     private String productId;
     private String productName;
-    private Double price;
-    private Integer quantity;
-    private Double totalPrice;
+    private double price;
+    private int quantity;
+    private double totalPrice;
 
-    public CartItems(String productId, String productName, Double price, Integer quantity, Double totalPrice) {
+    public CartItems(String productId, String productName, double price, int quantity, double totalPrice) {
         this.productId = productId;
         this.productName = productName;
         this.price = price;
         this.quantity = quantity;
-        this.totalPrice = totalPrice;
+        this.totalPrice = price * quantity;
     }
 
     public String getProductId() {
         return productId;
     }
 
-    public void setProductId(String productId) {
-        this.productId = productId;
-    }
-
     public String getProductName() {
         return productName;
     }
 
-    public void setProductName(String productName) {
-        this.productName = productName;
-    }
-
-    public Double getPrice() {
+    public double getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
-        this.price = price;
-    }
-
-    public Integer getQuantity() {
+    public int getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(Integer quantity) {
+    public void setQuantity(int quantity) {
         this.quantity = quantity;
+        this.totalPrice = this.price * quantity;
     }
 
     public Double getTotalPrice() {
         return totalPrice;
-    }
-
-    public void setTotalPrice(Double totalPrice) {
-        this.totalPrice = totalPrice;
     }
 }
