@@ -61,4 +61,16 @@ public class Order {
     public void setOrderStatus(OrderStatus orderStatus) {
         this.orderStatus = orderStatus;
     }
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "orderId='" + orderId + '\'' +
+                ", customerId='" + customerId + '\'' +
+                ", cartItems=" + cartItemsList +
+                ", totalAmount=" + totalAmount +
+                ", orderStatus=" + orderStatus +
+                ", orderDate=" + orderDate +
+                '}';
+    }
 }

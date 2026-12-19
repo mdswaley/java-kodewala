@@ -38,4 +38,15 @@ public class CartItem {
     public Double getTotalPrice() {
         return totalPrice;
     }
+
+    @Override
+    public String toString() {
+        return "CartItem{" +
+                "productId='" + productId + '\'' +
+                ", productName='" + productName + '\'' +
+                ", price=" + price +
+                ", quantity=" + quantity +
+                ", totalPrice=" + totalPrice +
+                '}';
+    }
 }
