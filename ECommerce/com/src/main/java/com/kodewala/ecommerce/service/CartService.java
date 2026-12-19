@@ -98,7 +98,7 @@ public class CartService implements CartRepository {
     }
 
     @Override
-    public String increaseProductQuantity(String cusId, String prodId) {
+    public String increaseQuantity(String cusId, String prodId) {
 
         customerService.getCustomerById(cusId);
 
@@ -110,15 +110,19 @@ public class CartService implements CartRepository {
 
         for (CartItem item:cart){
 
+//            check product with id available or not
             if (item.getProductId().equals(prodId)) {
                 Product prod = productService.getProductById(prodId);
 
-                int newQuantity = prod.getQuantity() + 1;
+//              increase qnt by 1
+                int newQuantity = item.getQuantity() + 1;
 
+//                check if cart qnt is greater than product qnt. Then throw exception
                 if (newQuantity > prod.getQuantity()){
                     throw new InsufficientStockException("Insufficient stock");
                 }
 
+//                or else set the new qnt
                 item.setQuantity(newQuantity);
 
                 return "Quantity increased successfully";
@@ -129,22 +133,81 @@ public class CartService implements CartRepository {
     }
 
     @Override
-    public String decreaseProductQuantity(String cusId, String prodId) {
-        return "";
+    public String decreaseQuantity(String cusId, String prodId) {
+
+        customerService.getCustomerById(cusId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null || cart.isEmpty()){
+            throw new RuntimeException("Shopping cart is empty");
+        }
+
+//        Using iterator for iterating and removing
+        Iterator<CartItem> itr = cart.iterator();
+
+        while (itr.hasNext()){
+
+            CartItem item = itr.next();
+
+            if (item.getProductId().equals(prodId)){
+                Product prod = productService.getProductById(prodId);
+
+//                decrease qnt by 1
+                int newQuantity = item.getQuantity() - 1;
+
+//                if new quantity is less than 0 then remove
+                if (newQuantity <= 0){
+                    itr.remove();
+                    return "Product removed from cart";
+                }
+
+//                or else set the new qnt
+                item.setQuantity(newQuantity);
+
+                return "Quantity decreased successfully";
+            }
+        }
+
+        throw new RuntimeException("Product not found in cart");
     }
 
     @Override
-    public List<CartItem> getAllCartItems() {
-        return List.of();
+    public List<CartItem> getAllCartItems(String cusId) {
+
+        customerService.getCustomerById(cusId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        return new ArrayList<>(cart);
     }
 
     @Override
     public double calculateTotalCartItem(String cusId) {
-        return 0;
+
+        customerService.getCustomerById(cusId);
+
+        List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null){
+            return 0;
+        }
+
+        double total = 0;
+
+        for (CartItem item:cart){
+            total += item.getTotalPrice();
+        }
+
+        return total;
     }
 
     @Override
     public String deleteCart(String cusId) {
-        return "";
+        customerService.getCustomerById(cusId);
+
+        customerCarts.remove(cusId);
+
+        return "Shopping cart cleared successfully";
     }
 }

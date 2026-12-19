@@ -11,14 +11,14 @@ public interface CartRepository {
 //    remove product from cart
     String removeProductFromCart(String cusId, String prodId);
 
-//    increase product quantity by 1
-    String increaseProductQuantity(String cusId, String prodId);
+//    increase cart item quantity by 1
+    String increaseQuantity(String cusId, String prodId);
 
-//    decrease product quantity by 1
-    String decreaseProductQuantity(String cusId, String prodId);
+//    decrease cart quantity by 1
+    String decreaseQuantity(String cusId, String prodId);
 
 //    view all cart items
-    List<CartItem> getAllCartItems();
+    List<CartItem> getAllCartItems(String cusId);
 
 //    calculate cart value
     double calculateTotalCartItem(String cusId);
