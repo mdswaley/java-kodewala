@@ -20,11 +20,16 @@ public interface ProductRepository {
 //    get product by category
     List<Product> getProductsByCategory(String prodCategory);
 
+//    get product by brand
+    List<Product> getProductsByBrand(String brand);
+
+    List<Product> getProductsByRange(double minPrice, double maxPrice);
+
 //    update product price thorough product id and updated price
-    String updateProductPrice(String prodId, Double updatedPrice);
+    String updateProductPrice(String prodId, double updatedPrice);
 
 //    update product quantity thorough product id and updated quantity
-    String updateProductQuantity(String prodId, Integer updatedQuantity);
+    String updateProductQuantity(String prodId, int updatedQuantity);
 
 //    delete product thorough product id
     String deleteProduct(String prodId);
