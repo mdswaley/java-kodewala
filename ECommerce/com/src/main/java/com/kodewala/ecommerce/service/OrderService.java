@@ -1,0 +1,102 @@
+package com.kodewala.ecommerce.service;
+
+import com.kodewala.ecommerce.globalException.InsufficientStockException;
+import com.kodewala.ecommerce.globalException.InvalidOrderException;
+import com.kodewala.ecommerce.model.CartItem;
+import com.kodewala.ecommerce.model.Customer;
+import com.kodewala.ecommerce.model.Enums.OrderStatus;
+import com.kodewala.ecommerce.model.Order;
+import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.repository.OrderRepository;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class OrderService implements OrderRepository {
+
+    private List<Order> orders = new ArrayList<>();
+
+    private CartService cartService;
+    private ProductService productService;
+    private CustomerService customerService;
+
+    @Override
+    public Order placeOrder(String cusId) {
+        customerService.getCustomerById(cusId);
+
+//        get all cart items
+        List<CartItem> cartItems = cartService.getAllCartItems(cusId);
+
+        if (cartItems.isEmpty()){
+            throw new InvalidOrderException("Cannot place order. shopping cart is empty");
+        }
+
+        double totalAmount = 0;
+
+//        calculate total amount of cart items
+        for (CartItem item:cartItems){
+            totalAmount += item.getTotalPrice();
+        }
+
+        // Validate stock for every product BEFORE deducting anything
+        for (CartItem item:cartItems){
+            Product product = productService.getProductById(item.getProductId());
+
+            if (item.getQuantity() > product.getQuantity()){
+                throw new InsufficientStockException("Insufficient stock for product: "+item.getProductName());
+            }
+        }
+
+//        generate orderId
+        String orderId = generateOrderId(cusId);
+
+//        Create order
+        Order order = new Order(orderId, cusId, cartItems, totalAmount, OrderStatus.PLACED, LocalDateTime.now());
+
+//        Deduct inventory
+        for (CartItem item:cartItems){
+            Product prod = productService.getProductById(item.getProductId());
+
+            int updateQuantity = prod.getQuantity() - item.getQuantity();
+
+            prod.setQuantity(updateQuantity);
+        }
+
+//        add to the list
+        orders.add(order);
+
+//        clear cart after successfully order
+        cartService.deleteCart(cusId);
+
+        return order;
+    }
+
+    public String generateOrderId(String cusId){
+        Customer cus = customerService.getCustomerById(cusId);
+
+        long hashCode = cusId.hashCode() + cus.getCustomerName().hashCode() + cus.getEmail().hashCode();
+
+        return "ORD-"+hashCode;
+    }
+
+    @Override
+    public Order getOrderDetails(String orderId) {
+        return null;
+    }
+
+    @Override
+    public List<Order> getCustomerOrders(String cusId) {
+        return List.of();
+    }
+
+    @Override
+    public List<Order> getAllOrders() {
+        return List.of();
+    }
+
+    @Override
+    public String cancelOrder(String orderId) {
+        return "";
+    }
+}
