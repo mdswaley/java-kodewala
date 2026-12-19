@@ -9,7 +9,7 @@ import java.util.List;
 
 public class ProductService implements ProductRepository {
 
-    List<Product> products;
+    private List<Product> products = new ArrayList<>();
 
     @Override
     public String addProduct(Product product) {
@@ -94,6 +94,10 @@ public class ProductService implements ProductRepository {
         for (Product product1:products){
             if (product1.getProductId().equals(prodId)){
                 isAvailable = true;
+
+                if (updatedQuantity < 0){
+                    throw new RuntimeException("quantity should be valid");
+                }
                 product1.setQuantity(updatedQuantity);
             }
         }
