@@ -19,5 +19,5 @@ public interface CustomerService {
     String updateCustomerAddress(String cusId, String updatedAddress);
 
 //    get all customers
-    List<Customer> getAllCustomer();
+    List<Customer> getAllCustomers();
 }

@@ -1,6 +1,7 @@
 package com.kodewala.ecommerce;
 
 
+import com.kodewala.ecommerce.inputs.ProductInput;
 import com.kodewala.ecommerce.repository.CartService;
 import com.kodewala.ecommerce.repository.CustomerService;
 import com.kodewala.ecommerce.repository.OrderService;
@@ -94,7 +95,7 @@ public class Main {
             switch (choice){
                 case 1:
                     System.out.println("Add Product");
-//                    productService.addProduct()
+                    ProductInput.addProduct(productService);
             }
         }
     }

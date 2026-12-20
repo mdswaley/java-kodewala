@@ -47,7 +47,7 @@ public class CustomerServiceImp implements CustomerService {
     }
 
     @Override
-    public List<Customer> getAllCustomer() {
+    public List<Customer> getAllCustomers() {
         List<Customer> customerList = new ArrayList<>();
 
         for (Map.Entry<String, Customer> entry : customers.entrySet()) {
