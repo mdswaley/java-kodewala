@@ -5,15 +5,22 @@ import com.kodewala.ecommerce.globalException.InvalidQuantityException;
 import com.kodewala.ecommerce.model.CartItem;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.model.Product;
-import com.kodewala.ecommerce.repository.CartRepository;
+import com.kodewala.ecommerce.repository.CartService;
+import com.kodewala.ecommerce.repository.CustomerService;
+import com.kodewala.ecommerce.repository.ProductService;
 
 import java.util.*;
 
-public class CartService implements CartRepository {
+public class CartServiceImp implements CartService {
 
-    private Map<String, List<CartItem>> customerCarts = new HashMap<>();
-    private ProductService productService;
-    private CustomerService customerService;
+    private final Map<String, List<CartItem>> customerCarts = new HashMap<>();
+    private final ProductService productService;
+    private final CustomerService customerService;
+
+    public CartServiceImp(ProductService productService, CustomerService customerService) {
+        this.productService = productService;
+        this.customerService = customerService;
+    }
 
     @Override
     public String addProductToCart(String cusId, String prodId, int quantity) {

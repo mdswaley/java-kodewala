@@ -1,16 +1,16 @@
 package com.kodewala.ecommerce.service;
 
 import com.kodewala.ecommerce.model.Customer;
-import com.kodewala.ecommerce.repository.CustomerRepository;
+import com.kodewala.ecommerce.repository.CustomerService;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CustomerService implements CustomerRepository {
+public class CustomerServiceImp implements CustomerService {
 
-    private Map<String, Customer> customers = new HashMap<>();
+    private final Map<String, Customer> customers = new HashMap<>();
 
     @Override
     public String registerCustomer(Customer customer) {

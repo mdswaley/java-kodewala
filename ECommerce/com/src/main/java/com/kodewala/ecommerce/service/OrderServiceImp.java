@@ -4,22 +4,32 @@ import com.kodewala.ecommerce.globalException.InsufficientStockException;
 import com.kodewala.ecommerce.globalException.InvalidOrderException;
 import com.kodewala.ecommerce.model.CartItem;
 import com.kodewala.ecommerce.model.Customer;
-import com.kodewala.ecommerce.model.Enums.OrderStatus;
+import com.kodewala.ecommerce.model.Constants.OrderStatus;
 import com.kodewala.ecommerce.model.Order;
 import com.kodewala.ecommerce.model.Product;
-import com.kodewala.ecommerce.repository.OrderRepository;
+import com.kodewala.ecommerce.repository.CartService;
+import com.kodewala.ecommerce.repository.CustomerService;
+import com.kodewala.ecommerce.repository.OrderService;
+import com.kodewala.ecommerce.repository.ProductService;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OrderService implements OrderRepository {
+public class OrderServiceImp implements OrderService {
 
-    private List<Order> orders = new ArrayList<>();
+    private final List<Order> orders = new ArrayList<>();
 
-    private CartService cartService;
-    private ProductService productService;
-    private CustomerService customerService;
+    private final CartService cartService;
+    private final ProductService productService;
+    private final CustomerService customerService;
+
+    public OrderServiceImp(CartService cartService, ProductService productService, CustomerService customerService) {
+        this.cartService = cartService;
+        this.productService = productService;
+        this.customerService = customerService;
+    }
+
 
     @Override
     public Order placeOrder(String cusId) {
@@ -100,6 +110,10 @@ public class OrderService implements OrderRepository {
             if (order.getCustomerId().equals(cusId)){
                 cusOrder.add(order);
             }
+        }
+
+        if (cusOrder.isEmpty()) {
+            System.out.println("No order history found for this customer.");
         }
 
         return cusOrder;

@@ -4,7 +4,7 @@ import com.kodewala.ecommerce.model.Product;
 
 import java.util.List;
 
-public interface ProductRepository {
+public interface ProductService {
 //    add product
     String addProduct(Product product);
 

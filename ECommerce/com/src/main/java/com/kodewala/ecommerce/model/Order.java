@@ -1,6 +1,6 @@
 package com.kodewala.ecommerce.model;
 
-import com.kodewala.ecommerce.model.Enums.OrderStatus;
+import com.kodewala.ecommerce.model.Constants.OrderStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

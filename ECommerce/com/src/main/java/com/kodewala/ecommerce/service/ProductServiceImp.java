@@ -2,14 +2,14 @@ package com.kodewala.ecommerce.service;
 
 import com.kodewala.ecommerce.globalException.ProductNotFoundException;
 import com.kodewala.ecommerce.model.Product;
-import com.kodewala.ecommerce.repository.ProductRepository;
+import com.kodewala.ecommerce.repository.ProductService;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductService implements ProductRepository {
+public class ProductServiceImp implements ProductService {
 
-    private List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
 
     @Override
     public String addProduct(Product product) {

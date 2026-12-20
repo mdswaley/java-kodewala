@@ -4,7 +4,7 @@ import com.kodewala.ecommerce.model.CartItem;
 
 import java.util.List;
 
-public interface CartRepository {
+public interface CartService {
 //    add product to cart need customer id, product id and quantity
     String addProductToCart(String cusId, String prodId, int quantity);
 

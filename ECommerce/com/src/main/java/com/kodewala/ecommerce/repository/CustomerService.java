@@ -4,7 +4,7 @@ import com.kodewala.ecommerce.model.Customer;
 
 import java.util.List;
 
-public interface CustomerRepository {
+public interface CustomerService {
 
 //    Register or signup customer
     String registerCustomer(Customer customer);

@@ -4,7 +4,7 @@ import com.kodewala.ecommerce.model.Order;
 
 import java.util.List;
 
-public interface OrderRepository {
+public interface OrderService {
     Order placeOrder(String cusId);
 
     Order getOrderDetails(String orderId);
