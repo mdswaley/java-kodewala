@@ -8,17 +8,17 @@ public class FailFast {
     public static void main(String[] args) {
         List<String> list = new ArrayList<>();
 
-        list.add("Raaj");
         list.add("Dooms");
         list.add("Thor");
         list.add("Loki");
+        list.add("Captain America");
 
         Iterator<String> itr = list.iterator();
 
         while (itr.hasNext()){
             String element = itr.next();
 
-            list.remove(2); // Fail-fast
+            list.remove(1); // Fail-fast
 
             System.out.println(element);
         }

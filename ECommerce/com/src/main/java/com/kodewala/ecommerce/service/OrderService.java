@@ -82,21 +82,59 @@ public class OrderService implements OrderRepository {
 
     @Override
     public Order getOrderDetails(String orderId) {
-        return null;
+        for (Order order:orders){
+            if (order.getOrderId().equals(orderId)){
+                return order;
+            }
+        }
+        throw new InvalidOrderException("Order with ID : "+orderId+" Not found");
     }
 
     @Override
     public List<Order> getCustomerOrders(String cusId) {
-        return List.of();
+        customerService.getCustomerById(cusId);
+
+        List<Order> cusOrder = new ArrayList<>();
+
+        for (Order order:orders){
+            if (order.getCustomerId().equals(cusId)){
+                cusOrder.add(order);
+            }
+        }
+
+        return cusOrder;
     }
 
     @Override
     public List<Order> getAllOrders() {
-        return List.of();
+        return new ArrayList<>(orders);
     }
 
     @Override
     public String cancelOrder(String orderId) {
-        return "";
+
+        Order order = getOrderDetails(orderId);
+
+        if (order.getOrderStatus() == OrderStatus.CANCELLED){
+            throw new InvalidOrderException("Order is already cancelled");
+        }
+
+        if (order.getOrderStatus() == OrderStatus.SHIPPED ||
+                order.getOrderStatus() == OrderStatus.DELIVERED){
+            throw new InvalidOrderException("Cannot cancel an order that has been shipped or delivered");
+        }
+
+//        Restore product quantities after cancel
+        for (CartItem item:order.getCartItemsList()){
+            Product product = productService.getProductById(item.getProductId());
+
+            int updateQuantity = product.getQuantity() + item.getQuantity();
+
+            product.setQuantity(updateQuantity);
+        }
+
+        order.setOrderStatus(OrderStatus.CANCELLED);
+
+        return "Order cancelled successfully";
     }
 }
