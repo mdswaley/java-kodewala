@@ -158,8 +158,9 @@ public class ProductInput {
                     return;
                 }
 
-                product.setPrice(price);
-                System.out.println("Product price updated successfully.");
+                String priceMessage = productService.updateProductPrice(productId, price);
+
+                System.out.println(priceMessage);
                 break;
 
             case 2:
@@ -172,8 +173,9 @@ public class ProductInput {
                     return;
                 }
 
-                product.setQuantity(quantity);
-                System.out.println("Product quantity updated successfully.");
+                String quantityMessage = productService.updateProductQuantity(productId, quantity);
+
+                System.out.println(quantityMessage);
                 break;
 
             default:
@@ -197,9 +199,9 @@ public class ProductInput {
 
         if (confirmation.equalsIgnoreCase("yes")) {
 
-            productService.deleteProduct(productId);
+            String res = productService.deleteProduct(productId);
 
-            System.out.println("Product deleted successfully.");
+            System.out.println(res);
 
         } else {
             System.out.println("Delete operation cancelled.");

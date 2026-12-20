@@ -19,7 +19,6 @@ public class Order {
         this.customerId = customerId;
         this.cartItemsList = new ArrayList<>();
 
-//        why do we copy the cartItem list
         for (CartItem item:cartItemsList){
             CartItem copy = new CartItem(item.getProductId(),
                     item.getProductName(),

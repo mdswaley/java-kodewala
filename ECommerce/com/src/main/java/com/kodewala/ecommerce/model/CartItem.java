@@ -12,6 +12,8 @@ public class CartItem {
         this.productName = productName;
         this.price = price;
         this.quantity = quantity;
+
+        this.totalPrice = price * quantity;
     }
 
     public String getProductId() {

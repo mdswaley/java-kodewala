@@ -1,7 +1,9 @@
 package com.kodewala.ecommerce.service;
 
+import com.kodewala.ecommerce.globalException.EmptyResourceException;
 import com.kodewala.ecommerce.globalException.InsufficientStockException;
 import com.kodewala.ecommerce.globalException.InvalidQuantityException;
+import com.kodewala.ecommerce.globalException.ProductNotFoundException;
 import com.kodewala.ecommerce.model.CartItem;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.model.Product;
@@ -34,7 +36,7 @@ public class CartServiceImp implements CartService {
 
         List<CartItem> cart = customerCarts.get(cusId);
 
-        if (cart == null){
+        if (cart == null || cart.isEmpty()){
             cart = new ArrayList<>();
             customerCarts.put(cusId, cart);
         }
@@ -87,7 +89,7 @@ public class CartServiceImp implements CartService {
         List<CartItem> cart = customerCarts.get(cusId);
 
         if (cart == null || cart.isEmpty()){
-            throw new RuntimeException("Shopping cart is empty");
+            throw new EmptyResourceException("Shopping cart is empty");
         }
 
         Iterator<CartItem> itr = cart.iterator();
@@ -101,7 +103,7 @@ public class CartServiceImp implements CartService {
             }
         }
 
-        throw new RuntimeException("Product not found in cart");
+        throw new ProductNotFoundException("Product not found in cart");
     }
 
     @Override
@@ -111,8 +113,8 @@ public class CartServiceImp implements CartService {
 
         List<CartItem> cart = customerCarts.get(cusId);
 
-        if (cart == null){
-            throw new RuntimeException("Shopping cart is empty");
+        if (cart == null || cart.isEmpty()){
+            throw new EmptyResourceException("Shopping cart is empty");
         }
 
         for (CartItem item:cart){
@@ -136,7 +138,7 @@ public class CartServiceImp implements CartService {
             }
         }
 
-        throw new RuntimeException("Product not found in cart");
+        throw new ProductNotFoundException("Product not found in cart");
     }
 
     @Override
@@ -147,7 +149,7 @@ public class CartServiceImp implements CartService {
         List<CartItem> cart = customerCarts.get(cusId);
 
         if (cart == null || cart.isEmpty()){
-            throw new RuntimeException("Shopping cart is empty");
+            throw new EmptyResourceException("Shopping cart is empty");
         }
 
 //        Using iterator for iterating and removing
@@ -176,7 +178,7 @@ public class CartServiceImp implements CartService {
             }
         }
 
-        throw new RuntimeException("Product not found in cart");
+        throw new ProductNotFoundException("Product not found in cart");
     }
 
     @Override
@@ -185,6 +187,10 @@ public class CartServiceImp implements CartService {
         customerService.getCustomerById(cusId);
 
         List<CartItem> cart = customerCarts.get(cusId);
+
+        if (cart == null || cart.isEmpty()){
+            throw new EmptyResourceException("Cart is Empty. Add some Items");
+        }
 
         return new ArrayList<>(cart);
     }
@@ -196,7 +202,7 @@ public class CartServiceImp implements CartService {
 
         List<CartItem> cart = customerCarts.get(cusId);
 
-        if (cart == null){
+        if (cart == null || cart.isEmpty()){
             return 0;
         }
 

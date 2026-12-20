@@ -1,7 +1,11 @@
 package com.kodewala.ecommerce;
 
 
+import com.kodewala.ecommerce.inputs.CartInput;
+import com.kodewala.ecommerce.inputs.CustomerInput;
+import com.kodewala.ecommerce.inputs.OrderInput;
 import com.kodewala.ecommerce.inputs.ProductInput;
+import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.repository.CartService;
 import com.kodewala.ecommerce.repository.CustomerService;
 import com.kodewala.ecommerce.repository.OrderService;
@@ -92,15 +96,173 @@ public class Main {
 
             int choice = sc.nextInt();
 
-            switch (choice){
-                case 1:
-                    System.out.println("Add Product");
-                    ProductInput.addProduct(productService);
+            try {
+                switch (choice) {
+                    case 1:
+                        ProductInput.addProduct(productService);
+                        break;
+
+                    case 2:
+                        ProductInput.viewProducts(productService);
+                        break;
+
+                    case 3:
+                        ProductInput.searchProduct(productService);
+                        break;
+
+                    case 4:
+                        ProductInput.updateProduct(productService);
+                        break;
+
+                    case 5:
+                        ProductInput.deleteProduct(productService);
+                        break;
+
+                    case 6:
+                        ProductInput.viewCustomers(customerService);
+                        break;
+
+                    case 7:
+                        ProductInput.viewAllOrders(orderService);
+                        break;
+
+                    case 8:
+                        running = false;
+                        System.out.println("Exiting Admin Menu...");
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice. Try again!");
+                }
+
+            } catch (RuntimeException e){
+                System.out.println("Error: "+e.getMessage());
             }
         }
     }
 
-    public void customerMenu(){
 
+    private void customerMenu() {
+
+        boolean running = true;
+        String customerId = null;
+
+        while (running) {
+
+            System.out.println("\n========== CUSTOMER MENU ==========");
+            System.out.println("1. Register");
+            System.out.println("2. Login");
+            System.out.println("3. View Products");
+            System.out.println("4. Search Product");
+            System.out.println("5. Add Product to Cart");
+            System.out.println("6. View Cart");
+            System.out.println("7. Remove Product from Cart");
+            System.out.println("8. Place Order");
+            System.out.println("9. View My Orders");
+            System.out.println("10. Cancel Order");
+            System.out.println("11. Logout");
+            System.out.print("Choose an option: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            try {
+
+                switch (choice) {
+
+                    case 1:
+                        CustomerInput.registerCustomer(customerService);
+                        break;
+
+                    case 2:
+                        System.out.print("Enter Customer ID: ");
+                        String inputId = sc.nextLine();
+
+                        Customer customer = customerService.getCustomerById(inputId);
+
+                        if (customer != null) {
+                            customerId = inputId;
+                            System.out.println("Welcome, " + customer.getCustomerName() + "!");
+                        }
+                        break;
+
+                    case 3:
+                        ProductInput.viewProducts(productService);
+                        break;
+
+                    case 4:
+                        ProductInput.searchProduct(productService);
+                        break;
+
+                    case 5:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        CartInput.addProductToCart(customerId, cartService);
+                        break;
+
+                    case 6:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        CartInput.viewCart(customerId, cartService);
+                        break;
+
+                    case 7:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        CartInput.removeProductFromCart(customerId, cartService);
+                        break;
+
+                    case 8:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        OrderInput.placeOrder(customerId, orderService);
+                        break;
+
+                    case 9:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        OrderInput.viewOrderHistory(customerId, orderService);
+                        break;
+
+                    case 10:
+                        if (customerId == null) {
+                            System.out.println("Please login first.");
+                            break;
+                        }
+
+                        OrderInput.cancelOrder(orderService);
+                        break;
+
+                    case 11:
+                        customerId = null;
+                        running = false;
+
+                        System.out.println("Logged out successfully.");
+                        break;
+
+                    default:
+                        System.out.println("Invalid choice. Try again.");
+                }
+
+            } catch (RuntimeException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
     }
+
 }

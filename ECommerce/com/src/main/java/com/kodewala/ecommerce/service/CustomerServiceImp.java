@@ -1,5 +1,6 @@
 package com.kodewala.ecommerce.service;
 
+import com.kodewala.ecommerce.globalException.CustomerNotFoundException;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.repository.CustomerService;
 
@@ -31,7 +32,7 @@ public class CustomerServiceImp implements CustomerService {
     @Override
     public Customer getCustomerById(String cusId) {
         if (!customers.containsKey(cusId)){
-            throw new RuntimeException("Customer with ID : "+cusId+" Not present");
+            throw new CustomerNotFoundException("Customer with ID : "+cusId+" Not present");
         }
 
         return customers.get(cusId);

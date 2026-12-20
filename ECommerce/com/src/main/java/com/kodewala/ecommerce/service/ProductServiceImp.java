@@ -1,5 +1,6 @@
 package com.kodewala.ecommerce.service;
 
+import com.kodewala.ecommerce.globalException.InvalidQuantityException;
 import com.kodewala.ecommerce.globalException.ProductNotFoundException;
 import com.kodewala.ecommerce.model.Product;
 import com.kodewala.ecommerce.repository.ProductService;
@@ -97,17 +98,15 @@ public class ProductServiceImp implements ProductService {
     @Override
     public String updateProductPrice(String prodId, double updatedPrice) {
 
-        boolean isAvailable = false;
+        if (updatedPrice < 0) {
+            throw new IllegalArgumentException("Price cannot be negative.");
+        }
 
         for (Product product1:products){
             if (product1.getProductId().equals(prodId)){
-                isAvailable = true;
                 product1.setPrice(updatedPrice);
+                return "Product price has been updated.";
             }
-        }
-
-        if (isAvailable){
-            return "Product price has been updated";
         }
 
         throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
@@ -116,21 +115,15 @@ public class ProductServiceImp implements ProductService {
     @Override
     public String updateProductQuantity(String prodId, int updatedQuantity) {
 
-        boolean isAvailable = false;
+        if (updatedQuantity < 0) {
+            throw new InvalidQuantityException("Quantity cannot be negative.");
+        }
 
         for (Product product1:products){
             if (product1.getProductId().equals(prodId)){
-                isAvailable = true;
-
-                if (updatedQuantity < 0){
-                    throw new RuntimeException("quantity should be valid");
-                }
                 product1.setQuantity(updatedQuantity);
+                return "Product quantity has been updated";
             }
-        }
-
-        if (isAvailable){
-            return "Product quantity has been updated";
         }
 
         throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
@@ -139,17 +132,11 @@ public class ProductServiceImp implements ProductService {
     @Override
     public String deleteProduct(String prodId) {
 
-        boolean isAvailable = false;
-
         for (Product product1:products){
             if (product1.getProductId().equals(prodId)){
-                isAvailable = true;
                 products.remove(product1);
+                return "Product with ID : "+prodId+" has been deleted";
             }
-        }
-
-        if (isAvailable){
-            return "Product with ID : "+prodId+" has been deleted";
         }
 
         throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
