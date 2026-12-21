@@ -25,11 +25,6 @@ public class OrderInput {
 
         List<Order> orders = orderService.getCustomerOrders(customerId);
 
-        if (orders.isEmpty()) {
-            System.out.println("No order history found.");
-            return;
-        }
-
         for (Order order : orders) {
             System.out.println("Order ID     : " + order.getOrderId());
             System.out.println("Order Date   : " + order.getOrderDate());
