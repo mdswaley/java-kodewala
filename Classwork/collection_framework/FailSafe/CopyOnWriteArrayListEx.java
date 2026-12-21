@@ -5,6 +5,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class CopyOnWriteArrayListEx {
     public static void main(String[] args) {
+//        Thread safe
         CopyOnWriteArrayList<String> arr = new CopyOnWriteArrayList<>();
 
         arr.add("Dooms");
