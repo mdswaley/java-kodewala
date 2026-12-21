@@ -10,7 +10,7 @@ import java.util.List;
 
 public class ProductServiceImp implements ProductService {
 
-    private final List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();  // Try with HashSet. For reading purpose
 
     @Override
     public String addProduct(Product product) {
