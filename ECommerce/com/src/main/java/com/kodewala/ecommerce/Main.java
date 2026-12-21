@@ -26,6 +26,10 @@ public class Main {
     private final CartService cartService;
     private final OrderService orderService;
 
+    static{
+        System.out.println("\n========== E-COMMERCE APPLICATION ==========");
+    }
+
     public Main() {
         productService = new ProductServiceImp();
         customerService = new CustomerServiceImp();
@@ -47,7 +51,6 @@ public class Main {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n========== E-COMMERCE APPLICATION ==========");
             System.out.println("1. Admin");
             System.out.println("2. Customer");
             System.out.println("3. Exit");

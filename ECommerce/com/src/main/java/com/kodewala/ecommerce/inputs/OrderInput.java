@@ -44,22 +44,4 @@ public class OrderInput {
         System.out.println(orderService.cancelOrder(orderId));
     }
 
-    public static void viewAllOrders(OrderService orderService) {
-
-        System.out.println("\n========== ALL ORDERS ==========");
-
-        List<Order> orders = orderService.getAllOrders();
-
-        if (orders.isEmpty()) {
-            System.out.println("No orders available.");
-            return;
-        }
-
-        for (Order order : orders) {
-            System.out.println(order);
-            System.out.println("--------------------------------");
-        }
-    }
-
-
 }

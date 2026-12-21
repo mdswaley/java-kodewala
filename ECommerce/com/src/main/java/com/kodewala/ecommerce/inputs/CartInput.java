@@ -50,22 +50,4 @@ public class CartInput {
         System.out.println(cartService.removeProductFromCart(customerId, productId));
     }
 
-    public static void increaseQuantity(String customerId, CartService cartService) {
-
-        System.out.print("Enter Product ID: ");
-        String productId = scanner.nextLine();
-
-        System.out.println(cartService.increaseQuantity(customerId, productId));
-    }
-
-    public static void decreaseQuantity(String customerId, CartService cartService) {
-
-        System.out.print("Enter Product ID: ");
-        String productId = scanner.nextLine();
-
-        System.out.println(cartService.decreaseQuantity(customerId, productId));
-    }
-
-
-
 }

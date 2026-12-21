@@ -3,7 +3,6 @@ package com.kodewala.ecommerce.inputs;
 import com.kodewala.ecommerce.model.Customer;
 import com.kodewala.ecommerce.repository.CustomerService;
 
-import java.util.List;
 import java.util.Scanner;
 
 public class CustomerInput {
@@ -33,22 +32,6 @@ public class CustomerInput {
         customerService.registerCustomer(customer);
 
         System.out.println("Customer registered successfully.");
-    }
-
-    public static void viewCustomers(CustomerService customerService) {
-
-        System.out.println("\n========== ALL CUSTOMERS ==========");
-
-        List<Customer> customers = customerService.getAllCustomers();
-
-        if (customers.isEmpty()) {
-            System.out.println("No customers registered.");
-            return;
-        }
-
-        for (Customer customer : customers) {
-            System.out.println(customer);
-        }
     }
 
 }
