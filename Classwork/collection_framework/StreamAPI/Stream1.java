@@ -43,3 +43,4 @@ public class Stream1 {
 
     }
 }
+// need to do :- find cities length > 6
