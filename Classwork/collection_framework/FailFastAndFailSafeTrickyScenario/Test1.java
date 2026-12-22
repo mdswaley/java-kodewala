@@ -17,7 +17,7 @@ public class Test1 {
 
         while (itr.hasNext()){
             System.out.println(itr.next()); // print :- Dooms
-            list.add("Bob"); // modCount increase and expectedModCount would same as
+            list.remove(1); // modCount increase and expectedModCount would same as
         }
     }
 }
