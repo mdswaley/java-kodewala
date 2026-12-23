@@ -75,41 +75,48 @@ public class ProductServiceImp implements ProductService {
 
     @Override
     public List<Product> getProductsByCategory(String prodCategory) {
-        List<Product> temp = new ArrayList<>();
 
-        for (Product product1:products){
-            if (product1.getCategory().equals(prodCategory)){
-                temp.add(product1);
-            }
-        }
+        return products.stream().filter(product1 -> product1.getCategory().equals(prodCategory))
+                .collect(Collectors.toList());
 
-        return temp;
+//        for (Product product1:products){
+//            if (product1.getCategory().equals(prodCategory)){
+//                temp.add(product1);
+//            }
+//        }
+//
+//        return temp;
     }
 
     @Override
     public List<Product> getProductsByBrand(String brand) {
-        List<Product> temp = new ArrayList<>();
 
-        for (Product p:products){
-            if (p.getBrand().equals(brand)){
-                temp.add(p);
-            }
-        }
+        return products.stream().filter(p -> p.getBrand().equals(brand))
+                .collect(Collectors.toList());
 
-        return temp;
+//        for (Product p:products){
+//            if (p.getBrand().equals(brand)){
+//                temp.add(p);
+//            }
+//        }
+//
+//        return temp;
     }
 
     @Override
     public List<Product> getProductsByRange(double minPrice, double maxPrice) {
-        List<Product> temp = new ArrayList<>();
 
-        for (Product p:products){
-            if (p.getPrice() >= minPrice && p.getPrice() <= maxPrice){
-                temp.add(p);
-            }
-        }
+        return products.stream()
+                .filter(p -> p.getPrice() >= minPrice && p.getPrice() <= maxPrice)
+                .collect(Collectors.toList());
 
-        return temp;
+//        for (Product p:products){
+//            if (p.getPrice() >= minPrice && p.getPrice() <= maxPrice){
+//                temp.add(p);
+//            }
+//        }
+//
+//        return temp;
     }
 
 
@@ -120,14 +127,24 @@ public class ProductServiceImp implements ProductService {
             throw new IllegalArgumentException("Price cannot be negative.");
         }
 
-        for (Product product1:products){
-            if (product1.getProductId().equals(prodId)){
-                product1.setPrice(updatedPrice);
-                return "Product price has been updated.";
-            }
-        }
+        return products.stream()
+                .filter(p -> p.getProductId().equals(prodId))
+                .findFirst()
+                .map(p -> {
+                    p.setPrice(updatedPrice);
+                    return "Product price has been updated.";
+                })
+                .orElseThrow(()->
+                        new ProductNotFoundException("Product with ID : "+prodId+" Not found"));
 
-        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+//        for (Product product1:products){
+//            if (product1.getProductId().equals(prodId)){
+//                product1.setPrice(updatedPrice);
+//                return "Product price has been updated.";
+//            }
+//        }
+//
+//        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
     }
 
     @Override
@@ -137,26 +154,46 @@ public class ProductServiceImp implements ProductService {
             throw new InvalidQuantityException("Quantity cannot be negative.");
         }
 
-        for (Product product1:products){
-            if (product1.getProductId().equals(prodId)){
-                product1.setQuantity(updatedQuantity);
-                return "Product quantity has been updated";
-            }
-        }
+        return products.stream()
+                .filter(product1 -> product1.getProductId().equals(prodId))
+                .findFirst()
+                .map(p -> { // return  Optional<String>. Because findFirst() returns an Optional<Product>
+                    p.setQuantity(updatedQuantity);
+                    return "Product quantity has been updated";
+                })
+                .orElseThrow(
+                        ()-> new ProductNotFoundException("Product with ID : "+prodId+" Not found"));
 
-        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+
+//        for (Product product1:products){
+//            if (product1.getProductId().equals(prodId)){
+//                product1.setQuantity(updatedQuantity);
+//                return "Product quantity has been updated";
+//            }
+//        }
+//
+//        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
     }
 
     @Override
     public String deleteProduct(String prodId) {
 
-        for (Product product1:products){
-            if (product1.getProductId().equals(prodId)){
-                products.remove(product1);
-                return "Product with ID : "+prodId+" has been deleted";
-            }
-        }
+        return products.stream()
+                .filter(product1 -> product1.getProductId().equals(prodId))
+                .findFirst()
+                .map(p -> {
+                    products.remove(p);
+                    return "Product with ID : "+prodId+" has been deleted";
+                })
+                .orElseThrow(() -> new ProductNotFoundException("Product with ID : "+prodId+" Not found"));
 
-        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
+//        for (Product product1:products){
+//            if (product1.getProductId().equals(prodId)){
+//                products.remove(product1);
+//                return "Product with ID : "+prodId+" has been deleted";
+//            }
+//        }
+//
+//        throw new ProductNotFoundException("Product with ID : "+prodId+" Not found");
     }
 }
