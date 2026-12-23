@@ -37,9 +37,8 @@ public class CartInput {
             return;
         }
 
-        for (CartItem item : cartItems) {
-            System.out.println(item);
-        }
+//        Add stream api for reading using forEach method
+        cartItems.stream().forEach(item -> System.out.println(item));
 
         System.out.println("Total Amount: " + cartService.calculateTotalCartItem(customerId));
 
