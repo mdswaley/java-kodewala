@@ -33,13 +33,19 @@ public class ProductServiceImp implements ProductService {
     @Override
     public Product getProductById(String prodId) {
 
-        for (Product product1:products){
-            if (product1.getProductId().equals(prodId)){
-                return product1;
-            }
-        }
+//        convert to stream
+        return products.stream()
+                .filter(pr1 -> pr1.getProductId().equals(prodId))
+                .findFirst()
+                .orElseThrow(() -> new ProductNotFoundException("Product with ID : "+prodId+" not present"));
 
-        throw new ProductNotFoundException("Product with ID : "+prodId+" not present");
+//        for (Product product1:products){
+//            if (product1.getProductId().equals(prodId)){
+//                return product1;
+//            }
+//        }
+
+//        throw new ProductNotFoundException("Product with ID : "+prodId+" not present");
     }
 
     @Override
