@@ -16,8 +16,9 @@ public class Test1 {
         Iterator<String> itr = list.iterator();
 
         while (itr.hasNext()){
-            System.out.println(itr.next()); // print :- Dooms
-            list.remove(1); // modCount increase and expectedModCount would same as
+            String value = itr.next(); // print :- Dooms
+            list.remove(2); // modCount increase and expectedModCount would same as
+            System.out.println(value);
         }
     }
 }

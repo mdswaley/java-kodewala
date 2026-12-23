@@ -10,8 +10,11 @@ public class Test2 {
 
         list.add("Dooms");
         list.add("Captain America");
-        list.add("Loki");
-        list.add("Thor");
+        list.add("Loki"); // here the modification happened
+        list.add("Thor"); // Last Iteration
+//        if you don't add 2 other element. you will not get exception
+//        list.add("Amar");
+//        list.add("Ram");
 
         Iterator<String> itr = list.iterator(); // itr works on same list
 
@@ -19,7 +22,7 @@ public class Test2 {
             String value = itr.next();
 
             if (value.equals("Loki")){
-                list.remove(2);
+                list.remove(1);
             }
         }
 

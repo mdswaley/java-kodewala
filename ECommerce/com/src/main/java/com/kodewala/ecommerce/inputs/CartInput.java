@@ -28,6 +28,8 @@ public class CartInput {
 
         System.out.println("\n========== SHOPPING CART ==========");
 
+        Scanner sc = new Scanner(System.in);
+
         List<CartItem> cartItems = cartService.getAllCartItems(customerId);
 
         if (cartItems.isEmpty()) {
@@ -40,6 +42,15 @@ public class CartInput {
         }
 
         System.out.println("Total Amount: " + cartService.calculateTotalCartItem(customerId));
+
+//        need to implement increase or decrease quantity
+        System.out.println("Increase or Decrease ? (inc / dec)");
+        String inc = sc.next();
+        if (inc.equalsIgnoreCase("inc")){
+//            cartService.increaseQuantity(customerId, )
+        }
+
+
     }
 
     public static void removeProductFromCart(String customerId, CartService cartService) {
