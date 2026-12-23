@@ -15,11 +15,19 @@ public class ProductServiceImp implements ProductService {
     @Override
     public String addProduct(Product product) {
 
-        for (Product product1:products){
-            if (product1.getProductId().equals(product.getProductId())){
-                throw new RuntimeException("Product with id : "+product.getProductId()+" already present");
-            }
+        boolean isPresent = products.stream()
+                            .anyMatch(product1 -> product1.getProductId().equals(product.getProductId()));
+
+//        found if any product with exist ID
+        if (isPresent){
+            throw new RuntimeException("Product with id : "+product.getProductId()+" already present");
         }
+
+//        for (Product product1:products){
+//            if (product1.getProductId().equals(product.getProductId())){
+//                throw new RuntimeException("Product with id : "+product.getProductId()+" already present");
+//            }
+//        }
 
         products.add(product);
         return "product added successfully";
