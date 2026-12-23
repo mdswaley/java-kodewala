@@ -7,6 +7,7 @@ import com.kodewala.ecommerce.repository.ProductService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProductServiceImp implements ProductService {
 
@@ -58,15 +59,18 @@ public class ProductServiceImp implements ProductService {
 
     @Override
     public List<Product> getProductsByName(String prodName) {
-        List<Product> temp = new ArrayList<>();
 
-        for (Product product1:products){
-            if (product1.getProductName().equals(prodName)){
-                temp.add(product1);
-            }
-        }
+        return products.stream()
+                .filter(product1 -> product1.getProductName().equals(prodName))
+                .collect(Collectors.toList());
 
-        return temp;
+//        for (Product product1:products){
+//            if (product1.getProductName().equals(prodName)){
+//                temp.add(product1);
+//            }
+//        }
+
+//        return temp;
     }
 
     @Override
