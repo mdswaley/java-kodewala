@@ -1,7 +1,9 @@
 package com.kodewala.ecommerce.inputs;
 
 import com.kodewala.ecommerce.model.CartItem;
+import com.kodewala.ecommerce.model.Product;
 import com.kodewala.ecommerce.repository.CartService;
+import com.kodewala.ecommerce.repository.ProductService;
 
 import java.util.List;
 import java.util.Scanner;
@@ -9,7 +11,12 @@ import java.util.Scanner;
 public class CartInput {
     private static final Scanner scanner = new Scanner(System.in);
 
-    public static void addProductToCart(String customerId, CartService cartService) {
+    public static void addProductToCart(String customerId,ProductService productService, CartService cartService) {
+        System.out.println("\n========== ALL PRODUCTS ==========");
+
+        List<Product> products = productService.getAllProducts();
+
+        products.stream().forEach(p -> System.out.println(p));
 
         System.out.println("\n========== ADD TO CART ==========");
 
@@ -20,8 +27,7 @@ public class CartInput {
         int quantity = scanner.nextInt();
         scanner.nextLine();
 
-        System.out.println(cartService
-                .addProductToCart(customerId, productId, quantity));
+        System.out.println(cartService.addProductToCart(customerId, productId, quantity));
     }
 
     public static void viewCart(String customerId, CartService cartService) {

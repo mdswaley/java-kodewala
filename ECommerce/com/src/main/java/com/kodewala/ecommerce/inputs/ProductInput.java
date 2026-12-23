@@ -52,9 +52,11 @@ public class ProductInput {
             return;
         }
 
-        for (Product product : products) {
-            System.out.println(product);
-        }
+        products.stream().forEach(product -> System.out.println(product));
+
+//        for (Product product : products) {
+//            System.out.println(product);
+//        }
     }
 
     public static void searchProduct(ProductService productService) {

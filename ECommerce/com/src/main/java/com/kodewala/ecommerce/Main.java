@@ -203,7 +203,7 @@ public class Main {
                             break;
                         }
 
-                        CartInput.addProductToCart(customerId, cartService);
+                        CartInput.addProductToCart(customerId, productService, cartService);
                         break;
 
                     case 6:
