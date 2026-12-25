@@ -5,7 +5,9 @@ import java.util.List;
 
 public class StreamFind2ndHighestSalary {
     public static void main(String[] args) {
-        List<Integer> salaries = Arrays.asList(25000, 30000, 35000, 45000, 28000, 45000, 39000, 55000, 22000, 25000);
+        List<Integer> salaries = Arrays.asList(25000, 30000, 35000,
+                                45000, 28000, 45000, 39000,
+                                55000, 22000, 25000);
 
 //        find the 2nd highest salary -> Nth highest
 //        int res = salaries.stream()
