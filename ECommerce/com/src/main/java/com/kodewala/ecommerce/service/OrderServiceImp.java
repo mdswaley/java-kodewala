@@ -15,6 +15,8 @@ import com.kodewala.ecommerce.repository.ProductService;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class OrderServiceImp implements OrderService {
 
@@ -42,12 +44,13 @@ public class OrderServiceImp implements OrderService {
             throw new InvalidOrderException("Cannot place order. shopping cart is empty");
         }
 
-        double totalAmount = 0;
 
 //        calculate total amount of cart items
-        for (CartItem item:cartItems){
-            totalAmount += item.getTotalPrice();
-        }
+        double totalAmount = cartItems.stream().mapToDouble(item -> item.getTotalPrice()).sum();
+
+//        for (CartItem item:cartItems){
+//            totalAmount += item.getTotalPrice();
+//        }
 
         // Validate stock for every product BEFORE deducting anything
         for (CartItem item:cartItems){
@@ -92,25 +95,35 @@ public class OrderServiceImp implements OrderService {
 
     @Override
     public Order getOrderDetails(String orderId) {
-        for (Order order:orders){
-            if (order.getOrderId().equals(orderId)){
-                return order;
-            }
-        }
-        throw new InvalidOrderException("Order with ID : "+orderId+" Not found");
+
+        return orders.stream()
+                .filter(od -> od.getOrderId().equals(orderId))
+                .findFirst()
+                .orElseThrow(()-> new InvalidOrderException("Order with ID : "+orderId+" Not found"));
+
+//        for (Order order:orders){
+//            if (order.getOrderId().equals(orderId)){
+//                return order;
+//            }
+//        }
+//        throw new InvalidOrderException("Order with ID : "+orderId+" Not found");
     }
 
     @Override
     public List<Order> getCustomerOrders(String cusId) {
         customerService.getCustomerById(cusId);
 
-        List<Order> cusOrder = new ArrayList<>();
+//        List<Order> cusOrder = new ArrayList<>();
 
-        for (Order order:orders){
-            if (order.getCustomerId().equals(cusId)){
-                cusOrder.add(order);
-            }
-        }
+        List<Order> cusOrder = orders.stream()
+                .filter(c -> c.getCustomerId().equals(cusId))
+                .collect(Collectors.toList());
+
+//        for (Order order:orders){
+//            if (order.getCustomerId().equals(cusId)){
+//                cusOrder.add(order);
+//            }
+//        }
 
         if (cusOrder.isEmpty()) {
             System.out.println("No order history found for this customer.");
