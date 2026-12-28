@@ -1,4 +1,4 @@
-package collection_framework.StreamAPI;
+package collection_framework.StreamAPI.Groupingby;
 
 public class StreamStringConvertToCharObj {
     public static void main(String[] args) {
