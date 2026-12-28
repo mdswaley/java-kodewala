@@ -3,6 +3,9 @@ package collection_framework.StreamAPI.Groupingby;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * find the occurrence of the string using stream api (use grouping by)
+ * */
 public class StreamFindOccurrence {
     public static void main(String[] args) {
         String str = "HelloWorld";
