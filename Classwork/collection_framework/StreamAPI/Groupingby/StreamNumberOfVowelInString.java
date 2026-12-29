@@ -17,7 +17,5 @@ public class StreamNumberOfVowelInString {
                 .count();
 
         System.out.println(res);
-
-
     }
 }
