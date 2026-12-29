@@ -8,7 +8,9 @@ public class StreamNumberOfVowelInString {
     public static void main(String[] args) {
         String str = "ajayrohanelish";
 
-        long res = str.chars()
+        String upStr = str.toLowerCase();
+
+        long res = upStr.chars()
                 .mapToObj(c -> (char) c)
                 .distinct()
                 .filter(c -> c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u')
