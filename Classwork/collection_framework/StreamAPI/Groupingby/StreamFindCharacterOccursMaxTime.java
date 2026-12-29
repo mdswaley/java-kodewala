@@ -1,4 +1,4 @@
-package collection_framework.StreamAPI;
+package collection_framework.StreamAPI.Groupingby;
 
 import java.util.stream.Collectors;
 
