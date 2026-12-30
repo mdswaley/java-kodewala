@@ -22,7 +22,7 @@ public class ParallelStreamWork {
 //      2) multithreaded program (main and other worker threads)
 //      3) fast for large data. Bcz of multiple thread perform particular task
 //      4) Also uses a Spliterator, but it additionally uses the trySplit() method
-//              to divide the data into smaller parts for parallel processing.
+//              to divide the data into smaller parts for parallel processing. (using Spliterator.trySplit())
         cities.parallelStream()
                 .map(c -> c.toUpperCase())
                 .forEach(p -> System.out.println(p+" executing by : "+Thread.currentThread().getName()));
