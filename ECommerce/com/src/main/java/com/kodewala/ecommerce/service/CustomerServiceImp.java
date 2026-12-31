@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class CustomerServiceImp implements CustomerService {
 
@@ -49,12 +50,16 @@ public class CustomerServiceImp implements CustomerService {
 
     @Override
     public List<Customer> getAllCustomers() {
-        List<Customer> customerList = new ArrayList<>();
+//        List<Customer> customerList = new ArrayList<>();
 
-        for (Map.Entry<String, Customer> entry : customers.entrySet()) {
-            customerList.add(entry.getValue());
-        }
+        return customers.values()
+                .stream()
+                .collect(Collectors.toList());
 
-        return customerList;
+//        for (Map.Entry<String, Customer> entry : customers.entrySet()) {
+//            customerList.add(entry.getValue());
+//        }
+//
+//        return customerList;
     }
 }

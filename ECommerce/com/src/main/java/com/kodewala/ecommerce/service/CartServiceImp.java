@@ -41,15 +41,18 @@ public class CartServiceImp implements CartService {
             customerCarts.put(cusId, cart);
         }
 
-        CartItem existItem = null;
-
 //        check whether product already exists in cart
-        for (CartItem item:cart){
-            if (item.getProductId().equals(prodId)){
-                existItem = item;
-                break;
-            }
-        }
+        CartItem existItem = cart.stream()
+                .filter(item -> item.getProductId().equals(prodId))
+                .findFirst().get();
+
+
+//        for (CartItem item:cart){
+//            if (item.getProductId().equals(prodId)){
+//                existItem = item;
+//                break;
+//            }
+//        }
 
         int requestQuantity = quantity;
 
