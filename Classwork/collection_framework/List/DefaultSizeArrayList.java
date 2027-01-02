@@ -25,4 +25,5 @@ public class DefaultSizeArrayList {
 
     }
 }
+
 // At the time of debugging add this in evaluate expression: arr.elementData.length
