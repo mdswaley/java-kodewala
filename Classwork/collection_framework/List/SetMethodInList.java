@@ -11,7 +11,7 @@ public class SetMethodInList {
         list.add("C");
 
         list.set(1, "Java"); // set(index, ele) is different from add(index, ele).
-        // Set() set the new value to the particular index
+//         Set() set the new value to the particular index
 //        but add() insert the value in the index then rest of upcoming element need to shift right
 
         System.out.println(list);
