@@ -21,6 +21,5 @@ public class ArrayListEx {
         System.out.println(name);
     }
 }
-
 // why we are not getting address while printing name ?
 // bcz AbstractCollection which is parent of ArrayList<>(), is override toString() from Object class
