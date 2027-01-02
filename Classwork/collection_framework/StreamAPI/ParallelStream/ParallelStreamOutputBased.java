@@ -13,6 +13,7 @@ public class ParallelStreamOutputBased {
 //                .forEach(p -> System.out.println(p+" "+Thread.currentThread().getName()));
 
 //        convert parallelStream() to stream(). so op is sequential
+
         list.parallelStream()
                 .sequential()
                 .forEach(num -> System.out.println(num));
